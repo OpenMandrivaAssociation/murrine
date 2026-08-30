@@ -1,19 +1,22 @@
 Summary:	GTK2 cairo theme
 Name:		murrine
 Version:	0.98.2
-Release:	14
+Release:	15
 License:	GPLv2
 Group:		Graphical desktop/GNOME
 Url:		https://www.cimitan.com/murrine/
 Source0:	ftp://ftp.gnome.org/pub/GNOME/sources/%name/%{name}-%{version}.tar.xz
 Patch0:		https://src.fedoraproject.org/rpms/gtk-murrine-engine/raw/rawhide/f/gtk-murrine-engine_possible-wnck-applet-crash.patch
-BuildRequires:	autoconf
+Patch1:		murrine-c99.patch
+
+BuildSystem:	autotools
+BuildOption:	--enable-animation
+BuildOption:	--enable-animationrtl
+
 BuildRequires:	automake
-BuildRequires:	libtool-base
-BuildRequires:	slibtool
-BuildRequires:	make
 BuildRequires:	intltool
 BuildRequires:	pkgconfig(gtk+-x11-2.0)
+BuildRequires:	pkgconfig(pixman-1)
 # Incorrectly named previous package was following library packaging rules,
 # but a plugin is hardly a library
 Obsoletes:	%{_lib}%{name} < 0.98.2-12
@@ -22,24 +25,12 @@ Obsoletes:	%{_lib}%{name} < 0.98.2-12
 The Murrine engine is a cairo-based GTK2 theming tool.  It's very fast compared
 to clearlooks-cairo.  Murrine includes animations and a unique style.
 
-%prep
-%autosetup -p1
-
-%build
-export LDFLAGS="-lm"
-%configure \
-	--enable-animation \
-	--enable-animationrtl
-
-%make_build
-										
-%install
-%make_install
- 
-#remove .la files
-find %{buildroot} -name *.la | xargs rm -f || true
-#fix permission
-find %{buildroot}%{_datadir}/themes -type f | xargs chmod 0644 || true
+%prep -a
+# automake 1.13+ rejects these prehistoric names
+sed -i -e 's/^AM_CONFIG_HEADER/AC_CONFIG_HEADERS/' configure.ac
+sed -i -e 's/^INCLUDES =/AM_CPPFLAGS =/' Makefile.am
+# needed with -Wl,--no-undefined (was previously forced via LDFLAGS=-lm)
+sed -i -e 's/\$(pixman_LIBS)/\$(pixman_LIBS) -lm/' Makefile.am Makefile.in
 
 %files
 %doc AUTHORS ChangeLog
