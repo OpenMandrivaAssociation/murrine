@@ -1,7 +1,7 @@
 Summary:	GTK2 cairo theme
 Name:		murrine
 Version:	0.98.2
-Release:	13
+Release:	14
 License:	GPLv2
 Group:		Graphical desktop/GNOME
 Url:		https://www.cimitan.com/murrine/
