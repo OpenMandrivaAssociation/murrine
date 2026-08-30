@@ -1,7 +1,7 @@
 Summary:	GTK2 cairo theme
 Name:		murrine
 Version:	0.98.2
-Release:	16
+Release:	17
 License:	GPLv2
 Group:		Graphical desktop/GNOME
 Url:		https://www.cimitan.com/murrine/
@@ -32,7 +32,7 @@ sed -i -e 's/^AM_CONFIG_HEADER/AC_CONFIG_HEADERS/' configure.ac
 sed -i -e 's/^INCLUDES =/AM_CPPFLAGS =/' Makefile.am
 # needed with -Wl,--no-undefined (was previously forced via LDFLAGS=-lm)
 sed -i -e 's/\$(pixman_LIBS)/\$(pixman_LIBS) -lm/' Makefile.am Makefile.in
-# declarative out-of-tree %configure does not refresh these
+# out-of-tree autotools conf never updates these from gnu-config
 cp -f /usr/bin/config.sub /usr/bin/config.guess .
 
 %files
