@@ -1,10 +1,10 @@
 Summary:	GTK2 cairo theme
 Name:		murrine
 Version:	0.98.2
-Release:	17
+Release:	18
 License:	GPLv2
 Group:		Graphical desktop/GNOME
-Url:		https://www.cimitan.com/murrine/
+Url:		https://gitlab.gnome.org/Archive/murrine
 Source0:	ftp://ftp.gnome.org/pub/GNOME/sources/%name/%{name}-%{version}.tar.xz
 Patch0:		https://src.fedoraproject.org/rpms/gtk-murrine-engine/raw/rawhide/f/gtk-murrine-engine_possible-wnck-applet-crash.patch
 Patch1:		murrine-c99.patch
